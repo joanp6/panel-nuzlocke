@@ -1,0 +1,17 @@
+services:
+  panel:
+    build: .
+    restart: unless-stopped
+    environment:
+      - SERVICE_URL_PANEL_3000
+      - CLAVE_WEB=${SERVICE_PASSWORD_64_WEB}
+      - JUGADOR_1=Joan
+      - CLAVE_1=${SERVICE_PASSWORD_64_JOAN}
+      - JUGADOR_2=Josep
+      - CLAVE_2=${SERVICE_PASSWORD_64_JOSEP}
+      - JUGADOR_3=Carlos
+      - CLAVE_3=${SERVICE_PASSWORD_64_CARLOS}
+    volumes:
+      - guardados:/guardados
+volumes:
+  guardados:
